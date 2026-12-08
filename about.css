@@ -1,0 +1,101 @@
+.about {
+  position: relative;
+  isolation: isolate;
+  height: var(--screen-height);
+  min-height: 56.25vw;
+  overflow: clip;
+  background: #fff;
+  color: #000;
+  letter-spacing: -.06em;
+  --about-progress: 1;
+  --about-content: 1;
+}
+.about :is(h2, p, a) { letter-spacing: -.06em; }
+.about-red {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 39.0625%;
+  background: var(--red);
+  transform: translateX(calc((1 - var(--about-progress)) * -105%));
+  filter: blur(calc((1 - var(--about-progress)) * 24px));
+}
+.about-left { position: absolute; inset: 0 auto 0 0; width: 39.0625%; }
+.about-portrait-reveal {
+  position: absolute;
+  left: 16%;
+  top: 19.25926%;
+  width: 67.86667%;
+  height: 70.37037%;
+  opacity: var(--about-content);
+  filter: blur(calc((1 - var(--about-content)) * 16px));
+  transform: translateY(calc((1 - var(--about-content)) * 32px));
+}
+.about-portrait { position: absolute; inset: 0; transition: transform .55s var(--ease); transform-origin: 50% 45%; }
+.about-portrait:is(:hover, :focus-visible) { transform: translateY(-7px) scale(1.035); }
+.about-photo {
+  position: absolute;
+  left: 6.87623%;
+  top: 0;
+  width: 86.24754%;
+  height: 87.23684%;
+  object-fit: cover;
+  border-radius: calc(10 * var(--unit));
+  box-shadow: 0 calc(4 * var(--unit)) calc(32.6 * var(--unit)) calc(25 * var(--unit)) rgb(0 0 0 / 25%);
+}
+.about-photo, .about-app { filter: grayscale(1); transition: filter .65s var(--ease), transform .55s var(--ease); }
+.about-portrait:is(:hover, :focus-visible) :is(.about-photo, .about-app) { filter: grayscale(0); }
+.about-app { position: absolute; left: var(--app-x); top: var(--app-y); width: 13.75246%; height: 9.21053%; object-fit: cover; border-radius: 18%; }
+.app-procreate { object-fit: cover; }
+.app-figma { overflow: hidden; }
+.app-figma img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.644); }
+.about-star { position: absolute; width: 14.2506%; height: 9.543%; object-fit: contain; transition: filter .6s var(--ease), transform .6s var(--ease); }
+.star-top { left: 1.433%; top: 4.3421%; transform: rotate(8.959deg); }
+.star-bottom { left: 5.1081%; top: 87.0511%; transform: rotate(-28.4797deg); }
+.star-right { left: 83.6935%; top: 39.2821%; transform: rotate(-19.7777deg); }
+.about-portrait:is(:hover, :focus-visible) .about-star { filter: sepia(1) saturate(7) hue-rotate(135deg); }
+.about-caption { position: absolute; top: 84.72222%; left: 20.66667%; width: 58.53333%; color: #fff; text-align: center; font-size: max(14px, calc(24 * var(--unit))); line-height: 1.45; }
+.about-social { position: absolute; top: 90.74074%; left: 20.4%; display: flex; gap: calc(35 * var(--unit)); color: #fff; font-size: max(18px, calc(36 * var(--unit))); white-space: nowrap; }
+.about-social a { display: inline-flex; align-items: center; }
+.about-social img { width: calc(42 * var(--unit)); height: calc(42 * var(--unit)); }
+.about-social a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.about-reveal { opacity: var(--about-content); filter: blur(calc((1 - var(--about-content)) * 16px)); translate: 0 calc((1 - var(--about-content)) * 28px); }
+.about-heading, .about-line { position: absolute; color: white; mix-blend-mode: exclusion; font-weight: 400; line-height: 1.45; white-space: nowrap; pointer-events: none; }
+.about-heading { left: 18.95833%; top: 17.22222%; font-size: calc(96 * var(--unit)); line-height: 1.14583; }
+.about-line { font-size: calc(36 * var(--unit)); line-height: 1.27585; }
+.about-location { left: 24.58333%; top: 28.14815%; }
+.about-personality { left: 30.625%; top: 33.7963%; }
+.about-detail { left: 36.66667%; top: 39.72222%; }
+.about-summary { position: absolute; left: 40.3125%; top: 68.61111%; width: 42.29167%; font-size: calc(32 * var(--unit)); line-height: 1.467103; text-align: justify; }
+.about-summary strong { color: var(--red); font-weight: 700; }
+.about-selected { position: absolute; right: 1.25%; bottom: 1.2963%; display: flex; align-items: center; gap: calc(5 * var(--unit)); color: var(--red); font-size: max(18px, calc(36 * var(--unit))); }
+.about-selected img { width: calc(44 * var(--unit)); height: calc(44 * var(--unit)); transition: transform .3s; }
+.about-selected:hover img { transform: translateY(4px); }
+.about-exclusion { position: absolute; z-index: 3; left: var(--pointer-x, 50%); top: var(--pointer-y, 50%); width: clamp(90px, 11vw, 210px); aspect-ratio: 1; border-radius: 50%; background: white; mix-blend-mode: exclusion; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.2); transition: opacity .3s, transform .45s var(--ease); }
+@media (hover: hover) { .about-left:hover .about-exclusion { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+body.about-active .masthead-brand { color: white; }
+body.about-active .disciplines { filter: blur(5px); opacity: .35; }
+body.about-active .disciplines a { pointer-events: none; }
+body.about-active .work-guides { opacity: 0 !important; }
+@media (max-width: 700px) {
+  .about { height: auto; min-height: 1150px; padding-top: 5rem; }
+  .about-red { width: 100%; height: 680px; }
+  .about-left { width: 100%; height: 680px; }
+  .about-portrait-reveal { top: 20%; left: 16%; width: 68%; height: 69%; }
+  .about-caption { top: 84%; left: 20%; width: 60%; }
+  .about-social { top: 92%; left: 18%; width: 64%; justify-content: space-between; gap: 0; }
+  .about-social img { width: 25px; height: 25px; }
+  .about-heading { top: 78px; left: 7%; font-size: clamp(42px, 10vw, 65px); }
+  .about-line { left: 7%; width: 86%; white-space: normal; font-size: 20px; mix-blend-mode: normal; color: #000; line-height: 1.35; }
+  .about-location { top: 720px; }
+  .about-personality { top: 790px; }
+  .about-detail { top: 865px; }
+  .about-summary { top: 955px; left: 7%; width: 86%; font-size: 18px; text-align: left; }
+  .about-selected { right: 7%; bottom: 20px; }
+  .about-selected img { width: 27px; height: 27px; }
+  body.about-active .disciplines { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about { --about-progress: 1 !important; --about-content: 1 !important; }
+  .about-exclusion { display: none; }
+  .about-portrait:is(:hover, :focus-visible) { transform: none; }
+}

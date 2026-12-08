@@ -1,0 +1,65 @@
+@media (max-width: 700px) {
+  :root { --small: .875rem; }
+  html { scroll-padding-top: 64px; }
+  body { padding-bottom: 62px; }
+  .masthead { height: 60px; background: rgb(255 255 255 / 94%); backdrop-filter: blur(12px); }
+  .masthead-brand { top: 22px; left: 5%; }
+  .masthead-brand p { display: none; }
+  .masthead-links { top: 15px; right: 5%; gap: 12px; }
+  .masthead-links a { display: grid; place-items: center; min-height: 32px; }
+  .masthead::after { top: 58px; left: 5%; right: 5%; transform: none; }
+  body.about-active .masthead-brand { color: var(--red); }
+  .disciplines { inset: auto 0 0; padding: 14px 5% max(14px, env(safe-area-inset-bottom)); background: rgb(255 255 255 / 96%); border-top: 1px solid #e6e6e6; font-size: 14px; line-height: 1.5; }
+  .disciplines ul { display: flex; align-items: center; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .disciplines li { position: static; flex: 0 0 auto; animation: none; }
+  .disciplines a { min-height: 30px; display: grid; align-items: center; }
+  body.about-active .disciplines { visibility: visible; filter: none; opacity: 1; }
+  body.about-active .disciplines a { pointer-events: auto; }
+  .work-guides { display: none; }
+  .identity h1 { font-size: 12.5vw; }
+  .work-card { width: 88%; }
+  .typography .work-copy, .motion-graphics .work-copy { left: 6%; width: 88%; }
+  .work-caption h2 { font-size: 24px; }
+  .work-caption p, .motion-graphics .work-caption p { font-size: 16px; line-height: 1.45; }
+  .project-year { font-size: 14px; }
+  .motion-graphics .work-caption p { top: calc(8.5cqh + 45.45vw + 28px); }
+  .work-arrows, .typography .work-arrows { left: 50%; top: auto; bottom: 85px; transform: translateX(-50%); gap: 12px; }
+  .work-arrows button { min-width: 44px; min-height: 44px; }
+  .website-project, .website-details { left: 6%; width: 88%; }
+  .website-details { top: calc(33% + 45.45vw + 24px); }
+  .website-details p { text-align: left; font-size: 16px; line-height: 1.45; }
+  .website-details a { display: inline-block; padding-block: 8px; font-size: 16px; }
+  .clothing-display { left: 5%; width: 90%; --garment-height: min(57vw, 33svh); font-size: 14px; }
+  .rack-inspect { top: calc(100% + 24px); width: 100%; }
+  .rack-sides { gap: 0; }
+  .rack-sides button { padding-inline: 5px; font-size: 13px; }
+  .book-design { padding: 100px 6% 120px; }
+  .book-grid { gap: 20px; }
+  .book { width: calc((100% - 20px) / 2); }
+  .book header { flex-wrap: wrap; gap: 6px; }
+  .book header span { font-size: 14px; }
+  .about { display: flex; flex-direction: column; gap: 0; height: auto; min-height: 0; padding: 88px 6% 40px; overflow: clip; }
+  .about-red { display: none; }
+  .about-left { order: 1; position: relative; inset: auto; width: 100%; height: auto; display: flex; flex-direction: column; }
+  .about-left::before { content: ''; position: absolute; z-index: -1; inset: -240px -7vw 0; background: var(--red); transform: translateX(calc((1 - var(--about-progress)) * -105%)); filter: blur(calc((1 - var(--about-progress)) * 24px)); }
+  .about-heading { order: 0; position: relative; inset: auto; margin-bottom: 28px; font-size: clamp(38px, 10.8vw, 64px); color: white; mix-blend-mode: normal; white-space: normal; }
+  .about-portrait-reveal { position: relative; inset: auto; margin-inline: auto; width: min(94%, 340px); height: auto; aspect-ratio: 509 / 760; }
+  .about-caption { position: relative; inset: auto; width: 100%; margin: 8px 0 20px; font-size: 15px; }
+  .about-social { position: relative; inset: auto; width: 100%; margin: 0 0 32px; justify-content: center; gap: 28px; font-size: 20px; }
+  .about-location, .about-personality, .about-detail, .about-summary { order: 2; position: relative; inset: auto; width: 100%; margin: 24px 0 0; font-size: 20px; line-height: 1.45; text-align: left; }
+  .about-location { margin-top: 32px; }
+  .about-summary { font-size: 18px; margin-top: 30px; }
+  .about-selected { order: 3; position: relative; inset: auto; margin: 30px 0 0; align-self: flex-end; font-size: 20px; min-height: 44px; }
+  .about-selected img { width: 32px; height: 32px; }
+  .about-exclusion { display: none; }
+  .about-portrait :is(.about-photo, .about-app) { filter: grayscale(0); }
+  .about-portrait:is(:hover, :focus-visible) { transform: none; }
+  .screening { max-height: 85svh; width: 94vw; }
+  .screening-close, .reader-controls button { min-height: 44px; min-width: 44px; }
+}
+@media (max-width: 360px) {
+  .masthead-links { gap: 7px; font-size: 13px; }
+  .masthead-brand { font-size: 13px; }
+  .work-card, .typography .work-copy, .motion-graphics .work-copy { width: 88%; }
+  .about-social { gap: 18px; font-size: 18px; }
+}

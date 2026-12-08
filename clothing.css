@@ -1,0 +1,255 @@
+.clothing-design {
+  position: relative;
+  height: var(--screen-height);
+  overflow: clip;
+}
+
+.clothing-display {
+  --garment-height: min(calc(414 * var(--unit)), 38.4svh);
+  --hanger-drop: max(15px, calc(37 * var(--unit)));
+  --rod-depth: max(4px, calc(9 * var(--unit)));
+  --hook-width: max(9px, calc(19 * var(--unit)));
+  --perspective: max(940px, calc(2600 * var(--unit)));
+  --stage-height: calc(var(--garment-height) + var(--hanger-drop));
+  position: absolute;
+  inset: 32.5% auto auto 11.7%;
+  width: 66.6%;
+  font-size: var(--small);
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.clothing-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.rack-stage {
+  position: relative;
+  height: var(--stage-height);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.rack-scene {
+  position: absolute;
+  z-index: 5;
+  top: -64px;
+  left: -13%;
+  width: 126%;
+  height: calc(var(--stage-height) + 124px);
+  pointer-events: none;
+}
+
+.clothing-display[data-3d] :is(.rack-face, .rack-profile, .rack-seam, .rack-hanger, .rack-frame) { visibility: hidden; }
+
+.rack-rod {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: var(--rod-depth);
+  border-radius: var(--rod-depth);
+  pointer-events: none;
+  background: linear-gradient(#858785 0%, #c8c9c4 23%, #eeeee8 37%, #a7aaa5 65%, #626760 100%);
+  box-shadow: 0 1px 3px #242a2733;
+  transition: opacity .22s var(--ease);
+}
+
+.rack-rod::before, .rack-rod::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--rod-depth) * 1.2);
+  height: calc(var(--rod-depth) * 2.9);
+  top: calc(var(--rod-depth) * -.95);
+  border-radius: 2px;
+  border: 1px solid #a6aaa4;
+  background:
+    radial-gradient(circle at 50% 21%, #737971 0 1px, transparent 1.5px),
+    radial-gradient(circle at 50% 79%, #737971 0 1px, transparent 1.5px),
+    linear-gradient(90deg, #9da39e, #e5e6e1 59%, #b9bdb7);
+}
+.rack-rod::before { left: 0; }
+.rack-rod::after { right: 0; }
+
+.rack-item {
+  --art-width: calc(var(--garment-height) * var(--aspect) * var(--garment-scale, 1));
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--rod-depth) * .44);
+  left: var(--rack-position);
+  width: 11%;
+  height: var(--stage-height);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: grab;
+  transform: translate3d(calc(-50% + var(--rail-travel, 0px)), var(--hanger-lift, 0px), 0);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rack-stage[data-dragging] .rack-item { cursor: grabbing; }
+.rack-item[data-preview] { z-index: 2; }
+.rack-item[aria-pressed="true"] {
+  z-index: 5;
+  width: min(var(--art-width), 100%);
+}
+.clothing-display[data-inspecting] .rack-item:not([aria-pressed="true"]) {
+  filter: contrast(.24) brightness(1.61);
+}
+.clothing-display[data-inspecting] .rack-rod { opacity: .38; }
+
+.rack-art {
+  --art-height: calc(var(--garment-height) * var(--garment-scale, 1));
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--art-width);
+  height: calc(var(--hanger-drop) + var(--art-height));
+  perspective: var(--perspective);
+  transform: translateX(-50%) rotate(var(--hanger-sway, 0deg));
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.rack-hook {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--rod-depth) * -.75);
+  left: calc(50% - var(--hook-width) * .57);
+  width: var(--hook-width);
+  height: calc(var(--hook-width) * 1.12);
+  border: max(1px, calc(2 * var(--unit))) solid #606560;
+  border-bottom-color: transparent;
+  border-radius: 52% 65% 43% 42%;
+  rotate: 13deg;
+}
+.rack-hook::after {
+  content: "";
+  position: absolute;
+  left: 52%;
+  top: 62%;
+  height: calc(var(--hanger-drop) * .83);
+  width: max(1px, calc(2 * var(--unit)));
+  border-radius: 50%;
+  background: linear-gradient(90deg, #747b74, #545954);
+  rotate: -7deg;
+}
+
+.rack-turn {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--hanger-yaw, 78deg));
+}
+.rack-hanger {
+  position: absolute;
+  top: calc(var(--hanger-drop) * .60);
+  left: 18%;
+  width: 64%;
+  height: calc(var(--art-height) * .15);
+  clip-path: polygon(46% 0, 54% 0, 59% 29%, 99% 74%, 100% 89%, 91% 91%, 61% 62%, 39% 62%, 9% 91%, 0 89%, 1% 74%, 41% 29%);
+  background: linear-gradient(110deg, #5e493c, #9f816b 42%, #5c4536 63%, #856956);
+  opacity: calc(1 - var(--profile-opacity, 0));
+}
+.rack-seam {
+  position: absolute;
+  top: calc(var(--hanger-drop) + var(--art-height) * .06);
+  height: calc(var(--art-height) * .92);
+  left: 50%;
+  width: max(4px, calc(8 * var(--unit)));
+  border-radius: 50% 35% 23% 30%;
+  background: var(--fabric, #626262);
+  transform: translateX(-50%) rotateY(90deg);
+}
+.rack-profile {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--hanger-drop) - var(--art-height) * .068);
+  left: 50%;
+  width: calc(var(--art-height) * .414);
+  height: calc(var(--art-height) * 1.10);
+  opacity: var(--profile-opacity, 0);
+  transform: translateX(-50%) scaleX(var(--profile-direction, 1));
+}
+
+.rack-seam, .rack-face { opacity: calc(1 - var(--profile-opacity, 0)); }
+
+.rack-face {
+  position: absolute;
+  top: var(--hanger-drop);
+  left: 0;
+  width: 100%;
+  height: var(--art-height);
+  object-fit: contain;
+  display: block;
+  backface-visibility: hidden;
+  transform: translateZ(2px);
+  filter: brightness(var(--garment-light, .94));
+}
+.rack-face-back { transform: rotateY(180deg) translateZ(2px); }
+.rack-item[data-turntable] :is(.rack-face, .rack-hanger, .rack-profile, .rack-seam) { visibility: hidden; }
+.rack-frame {
+  position: absolute;
+  top: calc(var(--hanger-drop) - var(--art-height) * .12890625);
+  left: 50%;
+  width: calc(var(--art-height) * 1.0625);
+  height: calc(var(--art-height) * 1.1953125);
+  transform: translateX(-50%);
+  background-size: 800% 600%;
+  background-repeat: no-repeat;
+}
+
+.rack-caption {
+  position: absolute;
+  top: calc(100% + 1.3em);
+  inset-inline: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.rack-inspect {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 1.2em);
+  left: 50%;
+  width: min(100%, 34em);
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: minmax(2em, auto) 1fr minmax(2em, auto);
+  gap: .42em;
+  align-items: center;
+  text-align: center;
+}
+.rack-inspect p { font-weight: 700; }
+.rack-inspect button {
+  min-height: 2.15em;
+  min-width: 2em;
+  padding: .3em .42em;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.rack-inspect button:hover, .rack-inspect button:focus-visible, .rack-inspect button[aria-pressed="true"] {
+  font-weight: 700;
+}
+.rack-inspect button:disabled { opacity: .27; cursor: default; }
+.rack-inspect [data-rack-close] { grid-column: 3; grid-row: 1; justify-self: end; }
+.rack-inspect [data-rack-name] { grid-column: 2; grid-row: 1; }
+.rack-inspect [data-rack-next] { grid-column: 3; grid-row: 2; justify-self: end; }
+.rack-inspect [data-rack-previous] { grid-column: 1; grid-row: 2; justify-self: start; }
+.rack-sides { grid-column: 2; grid-row: 2; display: flex; gap: .25em; justify-content: center; }
+.rack-sides button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .23em; }
+
+@media (max-width: 700px) {
+  .clothing-display {
+    --garment-height: min(46vw, 30svh);
+    --hanger-drop: max(14px, 3.5vw);
+    inset: 32.5% auto auto 4.2%;
+    width: 73%;
+  }
+  .rack-inspect button { min-height: 2.75em; }
+}
