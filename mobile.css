@@ -51,7 +51,6 @@
   .about-summary { font-size: 18px; margin-top: 30px; }
   .about-selected { order: 3; position: relative; inset: auto; margin: 30px 0 0; align-self: flex-end; font-size: 20px; min-height: 44px; }
   .about-selected img { width: 32px; height: 32px; }
-  .about-exclusion { display: none; }
   .about-portrait :is(.about-photo, .about-app) { filter: grayscale(0); }
   .about-portrait:is(:hover, :focus-visible) { transform: none; }
   .screening { max-height: 85svh; width: 94vw; }

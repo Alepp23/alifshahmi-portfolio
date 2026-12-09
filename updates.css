@@ -85,6 +85,7 @@ body.about-open { overflow: hidden; }
 .about-back { position: absolute; left: 7.2%; top: 7.7%; display: flex; align-items: center; gap: .2em; border: 0; padding: 0; background: none; color: white; font-size: max(16px,calc(36 * var(--unit))); cursor: pointer; }
 .about-detail-portrait { position: absolute; inset: 0; pointer-events: none; }
 .about-detail-portrait .about-left { height: 100%; }
+.about-detail-portrait .about-portrait { pointer-events: auto; }
 .about-detail-portrait .about-left a { pointer-events: auto; }
 .about-detail-portrait .about-portrait-reveal { opacity: 1; filter: none; transform: none; }
 .about-detail-portrait .about-reveal { opacity: 1; filter: none; translate: none; }
@@ -111,6 +112,18 @@ body.about-open { overflow: hidden; }
 body.footer-active .masthead { color: white; }
 body.footer-active .masthead-brand { color: white; }
 @media (min-width: 701px) {
+  /* Match the red/white panel split without blending text with the portrait. */
+  #intro { container-type: inline-size; }
+  #intro :is(.about-heading,.about-line) {
+    mix-blend-mode: normal;
+    background: linear-gradient(to right,#fff calc(39.0625cqw - var(--intro-text-x)),#000 0);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  #intro .about-heading { --intro-text-x: 14.0104cqw; }
+  #intro .about-location { --intro-text-x: 18.3333cqw; }
+  #intro .about-personality { --intro-text-x: 25cqw; }
   .typography .work-arrows { top: var(--type-arrows-y,67%); bottom: auto; }
 }
 @media (max-width: 700px) {

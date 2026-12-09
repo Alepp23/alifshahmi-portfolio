@@ -3,7 +3,6 @@
   const intro = document.getElementById("intro");
   const detail = document.getElementById("about");
   const portrait = intro.querySelector(".about-left").cloneNode(true);
-  portrait.querySelector(".about-exclusion")?.remove();
   detail.querySelector(".about-detail-portrait").append(portrait);
   const video = detail.querySelector("video");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
