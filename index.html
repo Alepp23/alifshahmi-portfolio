@@ -11,8 +11,10 @@
   <link rel="stylesheet" href="clothing.css">
   <link rel="stylesheet" href="about.css">
   <link rel="stylesheet" href="mobile.css?v=2">
+  <link rel="stylesheet" href="updates.css">
   <script src="site.js" defer></script>
   <script src="about.js" defer></script>
+  <script src="arrows.js" defer></script>
   <script src="figure-physics.js" defer></script>
   <script src="figure.js" defer></script>
   <script src="page-turn.js" defer></script>
@@ -32,7 +34,6 @@
     <nav class="masthead-links" aria-label="Main navigation">
       <a href="#typography" data-figure-target>(Portfolio)</a>
       <a href="#about" data-figure-target>(About)</a>
-      <a href="#contacts" data-panel-link data-figure-target>(Contacts)</a>
     </nav>
   </header>
 
@@ -56,7 +57,7 @@
     </section>
 
 
-    <section class="about" id="about" aria-labelledby="about-heading">
+    <section class="about" id="intro" aria-labelledby="about-heading">
       <div class="about-red" aria-hidden="true"></div>
       <div class="about-left">
         <div class="about-portrait-reveal">
@@ -81,12 +82,11 @@
         </div>
         <span class="about-exclusion" aria-hidden="true"></span>
       </div>
-      <h2 id="about-heading" class="about-heading about-reveal">(Hey!) I’m Alif,</h2>
-      <p class="about-line about-location about-reveal">a Malaysian visual design student based in Seoul.</p>
-      <p class="about-line about-personality about-reveal">I’m drawn to the small details that give a design its personality.</p>
-      <p class="about-line about-detail about-reveal">A change in type, colour, or timing can shift the mood of a whole piece.</p>
-      <p class="about-summary about-reveal">That curiosity shapes how I approach branding, websites, and motion graphics. I want to make work that feels <strong>clear, expressive,</strong> and <strong>easy to recognise.</strong></p>
-      <a class="about-selected about-reveal" href="#typography">Selected Works<img src="assets/about/selected.svg" alt="" width="44" height="44"></a>
+      <h2 id="about-heading" class="about-heading about-reveal">Can a design be so good it makes you smile?</h2>
+      <p class="about-line about-location about-reveal">Hey, I’m Alif. I enjoy making designs that are fun to look at and engaging to explore.</p>
+      <p class="about-line about-personality about-reveal">I love playing with shapes and letters and seeing how a design can change the mood.</p>
+      <p class="about-summary about-reveal">I believe design is part of what makes us human. It’s one way we share what makes us curious and what makes us smile.<br><strong>Here’s a look at what I’ve been working on.</strong></p>
+      <a class="about-selected about-reveal" href="#about">About<span class="arrow-icon arrow-right" aria-hidden="true"></span></a>
     </section>
 
     <section class="work-section typography" id="typography" aria-label="Typography" data-carousel="vertical">
@@ -335,6 +335,37 @@
       </div>
     </section>
   </main>
+
+  <footer class="portfolio-footer" id="footer" aria-label="Contact">
+    <div class="footer-screen">
+      <div class="footer-gradient" aria-hidden="true"></div>
+      <div class="footer-contact">
+        <a href="mailto:alifshahmi56@gmail.com"><img src="assets/footer/mail.svg" alt="" width="37" height="40">alifshahmi56@gmail.com</a>
+        <a href="https://www.instagram.com/lepofaith/" target="_blank" rel="noopener noreferrer"><img src="assets/footer/instagram.svg" alt="" width="32" height="32">lepofaith</a>
+      </div>
+      <div class="footer-disciplines" aria-hidden="true"><p>TYPOGRAPHY</p><p>CLOTHING DESIGN</p><p>MOTION GRAPHICS</p></div>
+      <p class="footer-availability">Open to internships &amp; collaborations.</p>
+      <a class="footer-wordmark" href="#home" aria-label="alifshahmi. Back to top">alifshahmi.</a>
+    </div>
+  </footer>
+
+  <dialog class="about-detail-view" id="about" aria-labelledby="about-detail-title">
+    <div class="about-detail-background" aria-hidden="true"></div>
+    <header class="about-topbar">
+      <a href="#home" data-about-close><strong>alifshahmi.</strong> <span>Visual Designer</span></a>
+      <nav aria-label="About navigation"><a href="#typography" data-about-close>(Portfolio)</a><button type="button" data-about-back>(About)</button></nav>
+    </header>
+    <button class="about-back" type="button" data-about-back><span class="arrow-icon arrow-left" aria-hidden="true"></span>Back</button>
+    <div class="about-detail-portrait"></div>
+    <div class="about-detail-copy">
+      <h2 id="about-detail-title">About</h2>
+      <button class="about-video" type="button" data-about-preview aria-label="Play Alif’s portfolio introduction with sound">
+        <video src="assets/about/intro.mp4" poster="assets/about/intro-poster.jpg" muted autoplay loop playsinline preload="metadata"></video>
+      </button>
+      <p>I’m Alif, a Malaysian visual design student based in Seoul. I enjoy creating fun, engaging work through typography, branding, websites, and motion. I’m curious about how letters, colours, and movement can give something its own personality. For me, design is a way to connect with people, and hopefully, make someone smile.</p>
+      <div class="about-detail-bottom"><strong>Open to internships &amp; collaborations.</strong><a href="assets/about/Resume_AlifShahmi.pdf" download="Resume_AlifShahmi.pdf">Resume<span class="arrow-icon" aria-hidden="true"></span></a></div>
+    </div>
+  </dialog>
 
   <nav class="disciplines" aria-label="Design disciplines">
     <ul>

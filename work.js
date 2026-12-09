@@ -19,6 +19,8 @@
   const clothingSection = document.querySelector(".clothing-design");
   const websiteSection = document.querySelector(".website-design");
   const bookSection = document.querySelector(".book-design");
+  const footer = document.getElementById("footer");
+  const footerScreen = footer.querySelector(".footer-screen");
   const guides = document.querySelector(".work-guides");
   const disciplineNav = document.querySelector(".disciplines");
   const disciplines = [...disciplineNav.querySelectorAll("li")].map(item => ({ item, link: item.querySelector("a") }));
@@ -89,12 +91,21 @@
 
   function paintSectionTransition() {
     const height = innerHeight;
-    const heroBottom = document.getElementById("about").getBoundingClientRect().bottom;
+    const heroBottom = document.getElementById("intro").getBoundingClientRect().bottom;
     const motionTop = motionSection.getBoundingClientRect().top;
     const clothingBox = clothingSection.getBoundingClientRect();
     const clothingTop = clothingBox.top;
     const websiteTop = websiteSection.getBoundingClientRect().top;
     const bookBox = bookSection.getBoundingClientRect();
+    const footerBox = footer.getBoundingClientRect();
+    const footerEntry = clamp(1-footerBox.top/height,0,1);
+    const footerMorph = reduced.matches ? Math.round(footerEntry) : ease(footerEntry);
+    const footerProgress = clamp(-footerBox.top/Math.max(1,footerBox.height-height),0,1);
+    const footerEase = reduced.matches ? Math.round(footerProgress) : ease(footerProgress);
+    footerScreen.style.setProperty("--footer-gradient-height",mix(30.5556,68.9815,footerEase)+"%");
+    footerScreen.style.setProperty("--footer-contact-opacity",ease(clamp((footerProgress-.15)/.5,0,1)));
+    footerScreen.toggleAttribute("data-end",footerProgress>.78);
+    document.body.classList.toggle("footer-active",footerBox.top<=1);
     const expand = clamp(1 - heroBottom / height, 0, 1);
     const shift = clamp(1 - motionTop / height, 0, 1);
     const clothingEntry = clamp(1 - clothingTop / height, 0, 1);
@@ -114,21 +125,24 @@
     const top = mix(narrow.matches ? 53 : 32.037,clothingBox.height / height * 10,clothingMorph) + clothingTravel;
     const bottom = mix(68.056,clothingBox.height / height * 92,clothingMorph) + clothingTravel;
     const websiteUpper = narrow.matches ? 30 : 32.037;
-    const bookTravel = Math.min(0,bookBox.top) / height * 100;
-    const vertical = mix(1 - clothingMorph,websiteMorph,websiteMorph) * (1 - bookMorph);
+    const bookTravel = Math.min(0,bookBox.top+footerEntry*height) / height * 100;
+    const vertical = mix(mix(1 - clothingMorph,websiteMorph,websiteMorph) * (1 - bookMorph),1,footerMorph);
     const frameWeight = Math.max(clothingMorph * (1 - websiteMorph),bookMorph);
     guides.style.setProperty("--guide-opacity", expansion);
-    guides.style.setProperty("--guide-top", mix(mix(top,websiteUpper,websiteMorph),bookBox.height / height * 14 + bookTravel,bookMorph) + "%");
-    guides.style.setProperty("--guide-bottom", mix(mix(bottom,68.056,websiteMorph),bookBox.height / height * 89 + bookTravel,bookMorph) + "%");
+    const guideTop = mix(mix(top,websiteUpper,websiteMorph),bookBox.height / height * 14 + bookTravel,bookMorph);
+    const guideBottom = mix(mix(bottom,68.056,websiteMorph),bookBox.height / height * 89 + bookTravel,bookMorph);
+    guides.style.setProperty("--guide-top",mix(guideTop,39.7222,footerMorph)+"%");
+    guides.style.setProperty("--guide-bottom",guideBottom+"%");
     guides.style.setProperty("--guide-inset", (2 * frameWeight) + "%");
     guides.style.setProperty("--guide-vertical-height", (100 * vertical) + "%");
     guides.style.setProperty("--guide-vertical-opacity", vertical);
     guides.style.setProperty("--guide-stroke", mix(Math.max(.5,innerWidth / 1920),.5,frameWeight).toFixed(4) + "px");
-    guides.style.setProperty("--guide-secondary-opacity", narrow.matches ? Math.max(clothingMorph,bookMorph) : 1);
-    guides.style.setProperty("--guide-left", (mix(-120, 538, gridMotion) / 19.2).toFixed(4) + "%");
-    guides.style.setProperty("--guide-right", (mix(752, 1285, gridMotion) / 19.2).toFixed(4) + "%");
-    disciplineNav.style.setProperty("--rail-right", mix(2.65625, 1.71875, expansion) + "%");
-    disciplineNav.style.setProperty("--menu-blur", "calc(" + (5 * expansion).toFixed(3) + " * var(--unit))");
+    guides.style.setProperty("--guide-secondary-opacity",(narrow.matches ? Math.max(clothingMorph,bookMorph) : 1)*(1-footerMorph));
+    guides.style.setProperty("--guide-left",mix(mix(-120,538,gridMotion),738.5,footerMorph)/19.2+"%");
+    guides.style.setProperty("--guide-right",mix(mix(752,1285,gridMotion),2100,footerMorph)/19.2+"%");
+    const menuExpansion = expansion*(1-footerMorph);
+    disciplineNav.style.setProperty("--rail-right",mix(2.65625,1.71875,menuExpansion)+"%");
+    disciplineNav.style.setProperty("--menu-blur","calc("+(5*menuExpansion)+" * var(--unit))");
 
     const selected = bookEntry >= .5 ? "#book-design" : websiteEntry >= .5 ? "#website-design"
       : clothingEntry >= .5 ? "#clothing-design" : shift >= .5 ? "#motion-graphics" : "#typography";
@@ -136,11 +150,11 @@
       const compact = narrow.matches
         ? height * .94 - (disciplines.length - index) * 17
         : compactRows[index] * height / 1080;
-      const y = mix(compact, extendedRows[index] * height / 1080, expansion);
+      const y = mix(compact, extendedRows[index] * height / 1080, menuExpansion);
       const overWork = y + item.offsetHeight * .5 > heroBottom;
       item.style.setProperty("--rail-y", y.toFixed(2) + "px");
       item.toggleAttribute("data-work", overWork);
-      if (overWork && link.hash === selected) link.setAttribute("aria-current", "location");
+      if (overWork && !footerEntry && link.hash === selected) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
   }
@@ -185,6 +199,11 @@
     carousel.arrows[0].disabled = nearest === 0;
     carousel.arrows[1].disabled = nearest === cards.length - 1;
     carousel.active = nearest;
+    if (vertical) {
+      const screenBox = carousel.screen.getBoundingClientRect();
+      const bottom = captions[nearest].getBoundingClientRect().bottom-screenBox.top;
+      carousel.screen.style.setProperty("--type-arrows-y",(bottom+16)/screenBox.height*100+"%");
+    }
   }
 
   function syncPlayback(video) {
@@ -230,7 +249,7 @@
         layout.painted = layout.position;
       }
       if (!layout.vertical && visible > .2) section.setAttribute("data-seen", "");
-      if (!layout.vertical && visible > .52 && !document.hidden && !reduced.matches && !screening.open) {
+      if (!layout.vertical && visible > .52 && !document.hidden && !reduced.matches && !screening.open && !document.getElementById("about").open) {
         preview = cards[layout.active].querySelector("video");
       }
     }
@@ -267,7 +286,7 @@
     const link = caption.querySelector("a");
     if (link) {
       previewLink.href = link.href;
-      previewLink.textContent = "Visit website ↗";
+      previewLink.innerHTML = 'Visit website <span class="arrow-icon arrow-up-right" aria-hidden="true"></span>';
       previewLink.hidden = false;
     }
     if (!source) {
@@ -288,6 +307,22 @@
     openPreview(caption.querySelector("h2").textContent);
     enlarged.play().catch(() => {});
   }
+
+  document.addEventListener("portfolio:preview", event => {
+    if (screening.open) return;
+    resetPreview();
+    const {video,title} = event.detail;
+    expandedFrom = video;
+    expandedPosition = video.currentTime;
+    syncPlayback(null);
+    enlarged.src = video.getAttribute("src");
+    enlarged.poster = video.poster;
+    enlarged.hidden = false;
+    enlarged.muted = false;
+    enlarged.volume = 1;
+    openPreview(title);
+    enlarged.play().catch(() => {});
+  });
 
   document.querySelectorAll("[data-book]").forEach(cover => {
     cover.addEventListener("click", () => {
